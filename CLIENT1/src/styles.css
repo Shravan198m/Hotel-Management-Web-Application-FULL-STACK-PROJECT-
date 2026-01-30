@@ -1,0 +1,679 @@
+/* =========================
+   1. Root, Typography, Layout
+   ========================= */
+
+:root {
+  --primary-color: #bfa178;   /* refined gold / beige */
+  --primary-dark: #a9834e;
+  --danger-color: #dc3545;
+
+  --header-bg: #ffffff;
+  --footer-bg: #1a1a1a;
+
+  --success-color: #28a745;
+
+  --bg-light: #f9f9f9;
+  --bg-white: #ffffff;
+
+  --text-dark: #1a1a1a;
+  --text-light-gray: #7a7a7a;
+  --text-white: #ffffff;
+
+  --border-color: #e2e2e2;
+  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.08);
+  --shadow-strong: 0 18px 45px rgba(0, 0, 0, 0.12);
+  --border-radius: 8px;
+
+  --font-heading: "Cormorant Garamond", serif;
+  --font-body: "Lato", system-ui, -apple-system, blinkmacsystemfont, "Segoe UI",
+    sans-serif;
+}
+
+/* Reset + Base */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+/* Typography */
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  color: var(--text-dark);
+  font-weight: 700;
+}
+
+h1 {
+  font-size: 2.6rem;
+}
+
+h2 {
+  font-size: 2.2rem;
+}
+
+h3 {
+  font-size: 1.7rem;
+}
+
+p {
+  margin-bottom: 1em;
+  color: var(--text-light-gray);
+}
+
+@media (min-width: 992px) {
+  h1 {
+    font-size: 3.3rem;
+  }
+  h2 {
+    font-size: 2.6rem;
+  }
+  h3 {
+    font-size: 1.9rem;
+  }
+}
+
+/* Layout */
+
+.container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+section {
+  padding: 90px 0;
+  background-color: var(--bg-white);
+  border-bottom: 1px solid var(--border-color);
+}
+
+section:nth-of-type(odd) {
+  background-color: var(--bg-light);
+}
+
+/* =========================
+   2. Header + Nav
+   ========================= */
+
+header {
+  background-color: var(--header-bg);
+  padding: 15px 0;
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.9rem;
+  color: var(--text-light-gray);
+  margin-bottom: 10px;
+}
+
+.header-top-left span {
+  margin-right: 20px;
+}
+
+.header-top-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo {
+  font-family: var(--font-heading);
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 32px;
+}
+
+nav ul li a {
+  text-decoration: none;
+  color: var(--text-dark);
+  font-weight: 600;
+  font-size: 1rem;
+  padding-bottom: 4px;
+  position: relative;
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+nav ul li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0;
+  height: 2px;
+  background-color: var(--primary-color);
+  transition: width 0.3s ease;
+}
+
+nav ul li a:hover::after,
+nav ul li a.active::after {
+  width: 100%;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+  color: var(--primary-color);
+}
+
+/* Buttons – premium look */
+
+button,
+.booking-btn,
+.discover-btn {
+  padding: 12px 24px;
+  cursor: pointer;
+  border-radius: 6px;
+  border: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+}
+
+.booking-btn,
+.primary-btn,
+.discover-btn {
+  background-color: var(--primary-color);
+  color: var(--text-white);
+}
+
+.booking-btn:hover,
+.primary-btn:hover,
+.discover-btn:hover {
+  background-color: var(--primary-dark);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.13);
+}
+
+.secondary-btn {
+  background-color: var(--text-light-gray);
+  color: var(--text-white);
+}
+
+.secondary-btn:hover {
+  background-color: var(--text-dark);
+}
+
+.danger-btn {
+  background-color: var(--danger-color);
+  color: var(--text-white);
+}
+
+.danger-btn:hover {
+  opacity: 0.9;
+  box-shadow: 0 6px 16px rgba(220, 53, 69, 0.28);
+}
+
+/* =========================
+   3. Hero Section
+   ========================= */
+
+.hero-section {
+  background-image: url("https://media.istockphoto.com/id/2110310187/photo/luxury-tropical-pool-villa-at-dusk.jpg?s=612x612&w=0&k=20&c=r8UTpMnbLWD_DOKHAcu6dw-MJEcGg0CTqt0ICa84D84=");
+  background-size: cover;
+  background-position: center;
+  min-height: 65vh;
+  display: flex;
+  align-items: center;
+  color: var(--text-white);
+  position: relative;
+}
+
+.hero-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0.6),
+    rgba(0, 0, 0, 0.25)
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+  padding: 60px 20px 60px 0;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.hero-content h1 {
+  color: var(--bg-white);
+  margin-bottom: 0.5em;
+}
+
+.hero-content p {
+  color: #f2f2f2;
+  font-size: 1.05rem;
+  margin-bottom: 1.8em;
+}
+
+/* =========================
+   4. Sections: About, Contact
+   ========================= */
+
+.section-title {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.section-title p {
+  font-size: 0.85rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--primary-color);
+  margin-bottom: 0.4rem;
+}
+
+.section-title h2 {
+  font-size: 2.4rem;
+}
+
+/* About Us – upgraded */
+
+.about-content {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+}
+
+.about-text {
+  flex: 1;
+}
+
+.about-text p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--text-dark);
+}
+
+.about-image {
+  flex: 1;
+  text-align: center;
+}
+
+.about-image img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 16px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+}
+
+/* Contact layout */
+
+.contact-content {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 40px;
+}
+
+/* =========================
+   5. Forms – global
+   ========================= */
+
+label {
+  display: block;
+  margin-top: 15px;
+  margin-bottom: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-dark);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="date"],
+input[type="password"],
+select,
+textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #dddddd;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  font-family: var(--font-body);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease,
+    background-color 0.2s ease;
+  background-color: #ffffff;
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(191, 161, 120, 0.25);
+}
+
+/* =========================
+   6. Admin Sections & Cards
+   ========================= */
+
+.admin-section .grid {
+  margin-top: 30px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+  gap: 30px;
+}
+
+.admin-section .card {
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-soft);
+  padding: 30px;
+  background: var(--bg-white);
+  border-radius: var(--border-radius);
+}
+
+/* A. PUBLIC BOOKING CARD – "floating" style */
+
+.public-booking-section {
+  background-color: var(--bg-light);
+}
+
+.public-booking-card {
+  max-width: 640px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  padding: 32px 32px 36px;
+}
+
+.public-booking-card h3 {
+  margin-bottom: 10px;
+}
+
+.public-booking-card form {
+  margin-top: 10px;
+}
+
+.public-booking-card input,
+.public-booking-card select {
+  padding: 12px 15px; /* & requirement: more internal padding */
+}
+
+/* Make the main submit button full width and bold/uppercase */
+
+.public-booking-card button[type="submit"] {
+  margin-top: 22px;
+  width: 100%;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* =========================
+   7. Admin Login Page – centered
+   ========================= */
+
+/* Section covers full viewport height so we can center content */
+#admin-login {
+  background-color: var(--bg-light);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+#admin-login .container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Login card centered & elevated */
+.login-card {
+  max-width: 420px;
+  margin: 0 auto;
+  text-align: center;
+  background-color: #ffffff;
+  border-radius: 18px;
+  padding: 36px 32px 40px;
+  box-shadow: var(--shadow-strong);
+}
+
+/* Login button uses primary gold */
+.login-card button[type="submit"],
+.login-card button {
+  background-color: #cfa878;
+  color: #ffffff;
+  border-radius: 999px;
+}
+
+.login-card button[type="submit"]:hover,
+.login-card button:hover {
+  background-color: var(--primary-dark);
+}
+
+/* =========================
+   8. Tables & Room list
+   ========================= */
+
+#roomsList div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+#roomsList div:last-child {
+  border-bottom: none;
+}
+
+.admin-section table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.admin-section th,
+.admin-section td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.9rem;
+}
+
+.admin-section th {
+  background-color: #f3f2ef;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.6px;
+  color: var(--text-light-gray);
+}
+
+/* Messages */
+
+.ok {
+  background-color: #e3f4e6;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+  padding: 10px;
+  border-radius: 6px;
+  margin-top: 15px;
+  font-size: 0.9rem;
+}
+
+.err {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+  padding: 10px;
+  border-radius: 6px;
+  margin-top: 15px;
+  font-size: 0.9rem;
+}
+
+/* =========================
+   9. Footer
+   ========================= */
+
+footer {
+  background-color: var(--footer-bg);
+  color: var(--text-white);
+  padding: 60px 0 30px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.footer-logo {
+  font-family: var(--font-heading);
+  font-size: 2.4rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.footer-about p,
+.footer-contact p {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.95rem;
+}
+
+.footer-title {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: var(--primary-color);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.footer-email-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 4px;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--text-white);
+}
+
+.footer-subscribe-btn {
+  background-color: var(--primary-color);
+  color: var(--text-white);
+  padding: 10px 18px;
+  border-radius: 4px;
+  margin-top: 10px;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.footer-subscribe-btn:hover {
+  background-color: var(--primary-dark);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 18px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* =========================
+   10. Responsiveness
+   ========================= */
+
+@media (max-width: 992px) {
+  .about-content {
+    flex-direction: column;
+  }
+
+  .hero-content {
+    max-width: 100%;
+    padding-right: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  header {
+    position: static;
+  }
+
+  .header-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  nav {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  nav ul {
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 8px;
+  }
+
+  .about-image {
+    order: -1;
+  }
+
+  .contact-content {
+    grid-template-columns: 1fr;
+  }
+
+  .public-booking-card {
+    padding: 24px 20px 30px;
+  }
+
+  #admin-login {
+    padding-top: 40px;
+  }
+}
